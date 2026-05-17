@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Rental — Usman Tour & Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/utilities.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo">Usman <span>Tour</span> & Travels</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="vehicles.html" class="active">Vehicles</a></li>
+      <li><a href="tours.html">Tours</a></li>
+      <li><a href="hotels.html">Hotels</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-gold nav-cta btn-sm">Book Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="../index.html">Home</a>
+  <a href="vehicles.html">Vehicles</a>
+  <a href="tours.html">Tours</a>
+  <a href="hotels.html">Hotels</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> / <span>Vehicles</span>
+    </div>
+    <span class="section-label">Our Fleet</span>
+    <h1>Vehicle <em>Rental</em></h1>
+    <p>Premium fleet of 120+ vehicles — economy to luxury, city to mountain. Chauffeur-driven or self-drive.</p>
+  </div>
+</div>
+
+<!-- VEHICLES SECTION -->
+<section class="section section--dark">
+  <div class="container">
+
+    <div class="filter-tabs mb-3" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All Vehicles</button>
+      <button class="filter-tab" data-filter="sedan">Sedans</button>
+      <button class="filter-tab" data-filter="suv">SUVs</button>
+      <button class="filter-tab" data-filter="van">Vans & Coaches</button>
+      <button class="filter-tab" data-filter="luxury">Luxury</button>
+    </div>
+
+    <div class="grid-3" id="vehiclesGrid">
+
+      <div class="vehicle-card reveal" data-category="sedan">
+        <div class="vehicle-thumb">🚗<div class="badge badge--gold">Available</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Sedan</div>
+          <div class="vehicle-name">Toyota Corolla 2024</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">5</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Auto</span><span class="spec-label">Gear</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price"><span class="price-num">PKR 6,500</span><br><span class="price-per">per day</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Toyota Corolla 2024')">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-1" data-category="suv">
+        <div class="vehicle-thumb">🚙<div class="badge badge--gold">Popular</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">SUV</div>
+          <div class="vehicle-name">Toyota Fortuner</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">7</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">4WD</span><span class="spec-label">Drive</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price"><span class="price-num">PKR 14,000</span><br><span class="price-per">per day</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Toyota Fortuner')">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-2" data-category="luxury">
+        <div class="vehicle-thumb">🚘<div class="badge badge--gold">Luxury</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Luxury Sedan</div>
+          <div class="vehicle-name">Honda Accord</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">5</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Auto</span><span class="spec-label">Gear</span></div>
+            <div class="spec"><span class="spec-val">Full</span><span class="spec-label">Options</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price"><span class="price-num">PKR 18,000</span><br><span class="price-per">per day</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Honda Accord')">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal" data-category="van">
+        <div class="vehicle-thumb">🚐<div class="badge badge--gold">Available</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Minivan</div>
+          <div class="vehicle-name">Toyota Hiace</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">14</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Manual</span><span class="spec-label">Gear</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price"><span class="price-num">PKR 22,000</span><br><span class="price-per">per day</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Toyota Hiace')">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-1" data-category="suv">
+        <div class="vehicle-thumb">🛻<div class="badge badge--gold">Best for North</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Off-Road SUV</div>
+          <div class="vehicle-name">Land Cruiser 200</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">8</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">4WD</span><span class="spec-label">Drive</span></div>
+            <div class="spec"><span class="spec-val">Full</span><span class="spec-label">Options</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price"><span class="price-num">PKR 28,000</span><br><span class="price-per">per day</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Land Cruiser 200')">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-2" data-category="van">
+        <div class="vehicle-thumb">🚌<div class="badge badge--gold">Groups</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Coach / Bus</div>
+          <div class="vehicle-name">Coaster Bus (30 Seats)</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">30</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Diesel</span><span class="spec-label">Fuel</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price"><span class="price-num">PKR 38,000</span><br><span class="price-per">per day</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Coaster Bus')">Book</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div id="modalForm">
+      <div class="modal-header">
+        <h3>Quick <em>Booking</em></h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <p class="mb-2">We'll confirm your booking within 2 hours.</p>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="mName" placeholder="Your name"></div>
+        <div class="form-group"><label class="form-label">Phone / WhatsApp</label><input type="tel" class="form-input" id="mPhone" placeholder="+92..."></div>
+        <div class="form-group full"><label class="form-label">Vehicle Selected</label><input type="text" class="form-input" id="mService"></div>
+        <div class="form-group"><label class="form-label">Pickup Date</label><input type="date" class="form-input" id="mDate"></div>
+        <div class="form-group"><label class="form-label">Return Date</label><input type="date" class="form-input" id="mReturn"></div>
+        <div class="form-group full"><label class="form-label">Notes</label><textarea class="form-textarea" id="mNotes" style="min-height:70px;" placeholder="Pickup location, driver preference..."></textarea></div>
+      </div>
+      <button class="btn btn-gold btn-full mt-2" onclick="submitModal()">Confirm Booking →</button>
+    </div>
+    <div class="modal-success" id="modalSuccess" style="display:none;">
+      <div class="check">✅</div>
+      <h4>Booking <em>Received!</em></h4>
+      <p>Our team will contact you within 2 hours to confirm.</p>
+      <button class="btn btn-gold mt-3" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">Usman <span>Tour</span> & Travels</span>
+        <p>Pakistan's trusted travel partner since 2010.</p>
+        <div class="footer-social">
+          <div class="social-btn">f</div><div class="social-btn">in</div><div class="social-btn">ig</div>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Services</h5><ul class="footer-links"><li><a href="vehicles.html">Vehicle Rental</a></li><li><a href="hotels.html">Hotel Booking</a></li><li><a href="tours.html">Tour Packages</a></li><li><a href="contact.html">Custom Trips</a></li></ul></div>
+      <div class="footer-col"><h5>Destinations</h5><ul class="footer-links"><li><a href="tours.html">Hunza Valley</a></li><li><a href="tours.html">Skardu</a></li><li><a href="tours.html">Swat Valley</a></li><li><a href="tours.html">Naran Kaghan</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Usman Tour & Travels. All rights reserved.</p><p>Designed with ♥ for Pakistani explorers</p></div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
