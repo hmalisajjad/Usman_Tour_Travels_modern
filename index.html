@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usman Tour & Travels — Discover the World in Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #060b18;
+  --navy2: #0c1525;
+  --navy3: #111e33;
+  --navy4: #1a2a45;
+  --gold: #c8a96e;
+  --gold2: #e8c98a;
+  --gold3: #f5e4b8;
+  --cream: #f5f0e6;
+  --cream2: #ede5d5;
+  --muted: #7a8499;
+  --muted2: #4e5a72;
+  --white: #ffffff;
+  --danger: #d04040;
+  --success: #3a9e6a;
+  --transition: 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  --radius: 4px;
+  --radius-lg: 12px;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── SELECTION ── */
+::selection { background: var(--gold); color: var(--navy); }
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.15; }
+h1 { font-size: clamp(3rem, 8vw, 7rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.8rem); }
+h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+h4 { font-size: 1.3rem; }
+p { font-size: 0.95rem; color: var(--muted); }
+
+a { color: inherit; text-decoration: none; }
+
+/* ── UTILITY ── */
+.gold { color: var(--gold); }
+.serif { font-family: 'Cormorant Garamond', serif; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 7rem 0; }
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.divider {
+  width: 40px; height: 1px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-gold:hover {
+  background: var(--gold2);
+  transform: translateY(-2px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(200,169,110,0.4);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--gold);
+  padding-left: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+.btn-ghost::after {
+  content: '→';
+  transition: transform 0.3s;
+}
+.btn-ghost:hover::after { transform: translateX(4px); }
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.5rem 0;
+  transition: background 0.5s, padding 0.4s, backdrop-filter 0.5s;
+}
+.nav.scrolled {
+  background: rgba(6,11,24,0.92);
+  backdrop-filter: blur(20px);
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(200,169,110,0.12);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--gold);
+  transition: right 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { right: 0; }
+.nav-cta { margin-left: 1rem; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--cream);
+  transition: var(--transition);
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--cream);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-close {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+@media(max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 5rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(200,169,110,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(200,169,110,0.04) 0%, transparent 50%),
+    linear-gradient(160deg, #060b18 0%, #0c1525 50%, #060b18 100%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+}
+
+.hero-orb {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.hero-orb2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,169,110,0.05) 0%, transparent 70%);
+  bottom: 100px; left: -50px;
+  animation: pulse 10s ease-in-out infinite reverse;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+.hero-title {
+  opacity: 0;
+  animation: fadeUp 1s 0.5s forwards;
+  margin-bottom: 1.5rem;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-subtitle {
+  font-size: 1rem;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s forwards;
+}
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(200,169,110,0.12);
+  opacity: 0;
+  animation: fadeUp 1s 1.1s forwards;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem; right: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeIn 1s 1.5s forwards;
+}
+.hero-scroll span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Search Bar */
+.search-bar {
+  background: rgba(17,30,51,0.8);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-radius: 2px;
+  padding: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin-top: 2rem;
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  animation: fadeUp 1s 1.1s forwards;
+}
+.search-field {
+  flex: 1;
+  min-width: 160px;
+  padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,169,110,0.1);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.search-field:focus { border-color: rgba(200,169,110,0.4); }
+.search-field::placeholder { color: var(--muted2); }
+.search-field option { background: var(--navy2); }
+
+/* ══════════════════════════════════════════
+   DESTINATIONS / FEATURES
+══════════════════════════════════════════ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(200,169,110,0.1);
+  margin-top: 4rem;
+}
+.feature-card {
+  background: var(--navy2);
+  padding: 2.5rem 2rem;
+  transition: background 0.4s;
+}
+.feature-card:hover { background: var(--navy3); }
+.feature-icon {
+  width: 48px; height: 48px;
+  border: 1px solid rgba(200,169,110,0.3);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+.feature-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
+  color: var(--cream);
+}
+.feature-card p { font-size: 0.82rem; line-height: 1.7; }
+
+@media(max-width: 900px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 560px) {
+  .features-grid { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════
+   DESTINATIONS SHOWCASE
+══════════════════════════════════════════ */
+.destinations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+}
+.dest-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: 300px 260px;
+  gap: 1rem;
+}
+.dest-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--navy3);
+}
+.dest-card:first-child { grid-row: span 2; }
+
+.dest-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--transition);
+  display: block;
+}
+.dest-card:hover .dest-img { transform: scale(1.06); }
+
+.dest-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  transition: transform 0.7s;
+}
+.dest-card:hover .dest-placeholder { transform: scale(1.06); }
+
+/* Gradient overlays on destination cards */
+.dest-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,11,24,0.85) 0%, rgba(6,11,24,0.2) 50%, transparent 100%);
+}
+.dest-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.5rem;
+  z-index: 1;
+  transform: translateY(4px);
+  transition: transform 0.4s;
+}
+.dest-card:hover .dest-info { transform: translateY(0); }
+.dest-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--white);
+}
+.dest-card:first-child .dest-name { font-size: 2.2rem; }
+.dest-tag {
+  display: inline-block;
+  background: rgba(200,169,110,0.2);
+  border: 1px solid rgba(200,169,110,0.3);
+  color: var(--gold2);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  margin-top: 0.4rem;
+}
+.dest-trips { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
+
+@media(max-width: 900px) {
+  .dest-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .dest-card:first-child { grid-row: auto; }
+}
+@media(max-width: 560px) {
+  .dest-grid { grid-template-columns: 1fr; }
+  .destinations-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+#services { background: var(--navy2); }
+.services-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem;
+  align-items: start;
+}
+.services-sidebar { position: sticky; top: 8rem; }
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(200,169,110,0.08);
+}
+.service-item {
+  background: var(--navy3);
+  padding: 2.5rem;
+  transition: background 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.service-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 100%;
+  height: 1px;
+  background: var(--gold);
+  transition: right 0.6s;
+}
+.service-item:hover::before { right: 0; }
+.service-item:hover { background: rgba(17,30,51,0.9); }
+.service-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 1.2rem;
+}
+.service-item h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+.service-item p { font-size: 0.82rem; }
+
+@media(max-width: 900px) {
+  .services-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .services-sidebar { position: static; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════
+   VEHICLES
+══════════════════════════════════════════ */
+#vehicles { background: var(--navy); }
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.filter-tab {
+  padding: 0.5rem 1.3rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(200,169,110,0.15);
+  transition: all 0.3s;
+}
+.filter-tab:hover, .filter-tab.active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.vehicle-card {
+  background: var(--navy2);
+  border: 1px solid rgba(200,169,110,0.08);
+  transition: border-color 0.4s, transform 0.4s;
+}
+.vehicle-card:hover {
+  border-color: rgba(200,169,110,0.3);
+  transform: translateY(-4px);
+}
+.vehicle-img {
+  height: 200px;
+  background: var(--navy3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.vehicle-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+}
+.vehicle-body { padding: 1.5rem; }
+.vehicle-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+.vehicle-type { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.vehicle-specs {
+  display: flex;
+  gap: 1.2rem;
+  margin: 1rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(200,169,110,0.08);
+  border-bottom: 1px solid rgba(200,169,110,0.08);
+}
+.spec { text-align: center; flex: 1; }
+.spec-val { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); display: block; }
+.spec-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.vehicle-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vehicle-price .price-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+.vehicle-price .price-per { font-size: 0.72rem; color: var(--muted); }
+
+@media(max-width: 900px) { .vehicles-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width: 560px) { .vehicles-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════
+   TOURS / PACKAGES
+══════════════════════════════════════════ */
+#tours { background: var(--navy2); }
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.tour-card {
+  background: var(--navy3);
+  overflow: hidden;
+  transition: transform 0.4s;
+  position: relative;
+}
+.tour-card:hover { transform: translateY(-5px); }
+.tour-img {
+  height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  background: var(--navy4);
+  position: relative;
+}
+.tour-duration {
+  position: absolute;
+  bottom: 1rem; left: 1rem;
+  background: rgba(6,11,24,0.8);
+  border: 1px solid rgba(200,169,110,0.3);
+  color: var(--gold2);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.7rem;
+}
+.tour-body { padding: 1.5rem; }
+.tour-meta {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+.tour-rating { display: flex; gap: 2px; }
+.star { color: var(--gold); font-size: 0.7rem; }
+.tour-reviews { font-size: 0.7rem; color: var(--muted); }
+.tour-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 0.5rem;
+}
+.tour-desc { font-size: 0.8rem; margin-bottom: 1rem; }
+.tour-includes {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.include-pill {
+  background: rgba(200,169,110,0.08);
+  border: 1px solid rgba(200,169,110,0.15);
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem;
+}
+.tour-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(200,169,110,0.08);
+}
+.tour-price-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.tour-price-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; color: var(--gold);
+}
+.tour-price-per { font-size: 0.7rem; color: var(--muted); }
+
+@media(max-width: 900px) { .tours-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width: 560px) { .tours-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════
+   HOTELS
+══════════════════════════════════════════ */
+#hotels { background: var(--navy); }
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.hotel-card {
+  display: flex;
+  background: var(--navy2);
+  border: 1px solid rgba(200,169,110,0.08);
+  overflow: hidden;
+  transition: border-color 0.4s, transform 0.4s;
+}
+.hotel-card:hover {
+  border-color: rgba(200,169,110,0.25);
+  transform: translateY(-3px);
+}
+.hotel-img {
+  width: 180px; min-height: 200px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--navy3);
+  font-size: 3rem;
+}
+.hotel-body { padding: 1.5rem; flex: 1; }
+.hotel-stars { display: flex; gap: 3px; margin-bottom: 0.6rem; }
+.hotel-star { color: var(--gold); font-size: 0.7rem; }
+.hotel-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 0.3rem;
+}
+.hotel-location { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+.hotel-amenities {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.amenity {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,169,110,0.1);
+  color: var(--muted);
+  font-size: 0.62rem;
+  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.08em;
+}
+.hotel-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.hotel-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); }
+.hotel-price-per { font-size: 0.65rem; color: var(--muted); }
+
+@media(max-width: 700px) {
+  .hotels-grid { grid-template-columns: 1fr; }
+  .hotel-card { flex-direction: column; }
+  .hotel-img { width: 100%; height: 160px; }
+}
+
+/* ══════════════════════════════════════════
+   PROCESS / HOW IT WORKS
+══════════════════════════════════════════ */
+#process { background: var(--navy2); }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 2rem; left: calc(12.5% + 1rem); right: calc(12.5% + 1rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.step {
+  text-align: center;
+  position: relative;
+  padding-top: 1rem;
+}
+.step-num {
+  width: 4rem; height: 4rem;
+  border: 1px solid rgba(200,169,110,0.3);
+  background: var(--navy2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--gold);
+  position: relative;
+  z-index: 1;
+}
+.step h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 0.6rem;
+}
+.step p { font-size: 0.78rem; }
+
+@media(max-width: 700px) {
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .process-steps::before { display: none; }
+}
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════ */
+#testimonials { background: var(--navy); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.testimonial-card {
+  background: var(--navy2);
+  border: 1px solid rgba(200,169,110,0.08);
+  padding: 2rem;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: rgba(200,169,110,0.1);
+  line-height: 1;
+}
+.testimonial-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+.testimonial-text {
+  font-size: 0.88rem;
+  color: var(--cream2);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--navy4);
+  border: 1px solid rgba(200,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold);
+}
+.author-name { font-size: 0.85rem; color: var(--cream); font-weight: 400; }
+.author-trip { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.06em; }
+
+@media(max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width: 560px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════ */
+#about { background: var(--navy2); }
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+  height: 500px;
+}
+.about-img-main {
+  position: absolute;
+  top: 0; left: 0; right: 5rem; bottom: 5rem;
+  background: var(--navy3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem;
+  border: 1px solid rgba(200,169,110,0.1);
+}
+.about-img-accent {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 220px; height: 180px;
+  background: var(--navy4);
+  border: 1px solid rgba(200,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+.about-badge {
+  position: absolute;
+  top: 2rem; right: 3rem;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 1rem;
+  text-align: center;
+  width: 90px;
+}
+.about-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  display: block;
+  line-height: 1;
+}
+.about-badge-label { font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.about-content h2 { margin-bottom: 1rem; }
+.about-content p { margin-bottom: 1rem; }
+.about-values {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.value-item {
+  padding: 1rem;
+  border: 1px solid rgba(200,169,110,0.12);
+  background: var(--navy3);
+}
+.value-icon { color: var(--gold); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.value-title { font-size: 0.82rem; color: var(--cream); font-weight: 400; }
+
+@media(max-width: 900px) {
+  .about-layout { grid-template-columns: 1fr; }
+  .about-visual { height: 350px; }
+}
+
+/* ══════════════════════════════════════════
+   CONTACT / BOOKING
+══════════════════════════════════════════ */
+#contact { background: var(--navy); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+}
+.contact-info h3 { margin-bottom: 1rem; }
+.contact-details { margin: 2rem 0; }
+.contact-item {
+  display: flex; gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(200,169,110,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+.contact-item-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+.contact-item-val { font-size: 0.9rem; color: var(--cream); }
+.booking-form {
+  background: var(--navy2);
+  border: 1px solid rgba(200,169,110,0.12);
+  padding: 2.5rem;
+}
+.booking-form h3 {
+  font-size: 1.8rem; margin-bottom: 0.5rem;
+}
+.booking-form > p { margin-bottom: 2rem; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group.full { grid-column: span 2; }
+.form-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.form-input, .form-select, .form-textarea {
+  background: var(--navy3);
+  border: 1px solid rgba(200,169,110,0.15);
+  color: var(--cream);
+  padding: 0.8rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: rgba(200,169,110,0.5);
+}
+.form-select option { background: var(--navy2); }
+.form-textarea { min-height: 100px; resize: vertical; }
+.form-submit { margin-top: 1.5rem; width: 100%; justify-content: center; padding: 1rem; }
+
+@media(max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: auto; }
+}
+
+/* ══════════════════════════════════════════
+   CTA BANNER
+══════════════════════════════════════════ */
+.cta-banner {
+  background: var(--navy3);
+  border-top: 1px solid rgba(200,169,110,0.15);
+  border-bottom: 1px solid rgba(200,169,110,0.15);
+  padding: 5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(200,169,110,0.05) 0%, transparent 70%);
+}
+.cta-banner h2 { position: relative; margin-bottom: 1rem; }
+.cta-banner p { position: relative; max-width: 480px; margin: 0 auto 2rem; }
+.cta-actions { position: relative; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer { background: var(--navy2); padding: 5rem 0 2rem; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+.footer-brand .nav-logo { display: block; margin-bottom: 1rem; font-size: 1.6rem; }
+.footer-brand p { font-size: 0.82rem; line-height: 1.8; max-width: 240px; }
+.footer-col h5 {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.6rem; }
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--cream); }
+.footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(200,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(200,169,110,0.08);
+}
+.footer-bottom p { font-size: 0.75rem; }
+
+@media(max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════
+   BOOKING MODAL
+══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(6,11,24,0.95);
+  z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--navy2);
+  border: 1px solid rgba(200,169,110,0.2);
+  max-width: 560px; width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2.5rem;
+  transform: translateY(30px);
+  transition: transform 0.4s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.modal-header h3 { font-size: 1.8rem; }
+.modal-close {
+  background: none; border: 1px solid rgba(200,169,110,0.2);
+  color: var(--muted); width: 36px; height: 36px;
+  cursor: pointer; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.modal-success {
+  text-align: center; padding: 2rem 0;
+  display: none;
+}
+.modal-success .check { font-size: 3rem; margin-bottom: 1rem; }
+.modal-success h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem; }
+.modal-success p { font-size: 0.85rem; }
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav class="nav" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="nav-logo">Usman <span>Tour</span> & Travels</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#vehicles">Vehicles</a></li>
+      <li><a href="#tours">Tours</a></li>
+      <li><a href="#hotels">Hotels</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-gold nav-cta" style="font-size:0.72rem;padding:0.65rem 1.4rem;">Book Now</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#vehicles" class="mobile-link">Vehicles</a>
+  <a href="#tours" class="mobile-link">Tours</a>
+  <a href="#hotels" class="mobile-link">Hotels</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="container hero-content">
+    <div class="hero-eyebrow">Est. 2010 — Pakistan's Premier Travel Agency</div>
+    <h1 class="hero-title">
+      Journey<br>Beyond the<br><em>Ordinary</em>
+    </h1>
+    <p class="hero-subtitle">
+      Curated tours, luxury vehicle rentals, handpicked hotels — every detail crafted for the discerning traveller.
+    </p>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <select class="search-field">
+        <option value="">✦ Trip Type</option>
+        <option>Vehicle Rental</option>
+        <option>Hotel Booking</option>
+        <option>Tour Package</option>
+        <option>Custom Tour</option>
+      </select>
+      <select class="search-field">
+        <option value="">📍 Destination</option>
+        <option>Lahore</option>
+        <option>Islamabad</option>
+        <option>Karachi</option>
+        <option>Murree</option>
+        <option>Naran Kaghan</option>
+        <option>Hunza</option>
+        <option>Swat</option>
+        <option>Skardu</option>
+      </select>
+      <input type="date" class="search-field" style="min-width:140px;">
+      <button class="btn btn-gold" onclick="openModal()">Search</button>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">8K+</div>
+        <div class="stat-label">Happy Travellers</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Destinations</div>
+      </div>
+      <div>
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Vehicles in Fleet</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Features Strip -->
+<div class="features-grid">
+  <div class="feature-card reveal">
+    <div class="feature-icon">🚗</div>
+    <h4>Vehicle Rental</h4>
+    <p>Premium fleet from economy to luxury. Self-drive or chauffeur-driven options for every journey.</p>
+  </div>
+  <div class="feature-card reveal reveal-delay-1">
+    <div class="feature-icon">🏨</div>
+    <h4>Hotel Reservations</h4>
+    <p>Handpicked accommodations across Pakistan — from boutique guesthouses to five-star resorts.</p>
+  </div>
+  <div class="feature-card reveal reveal-delay-2">
+    <div class="feature-icon">🗺️</div>
+    <h4>Expert Tour Guides</h4>
+    <p>Certified local guides with deep knowledge of culture, history, and hidden gems.</p>
+  </div>
+  <div class="feature-card reveal reveal-delay-3">
+    <div class="feature-icon">✈️</div>
+    <h4>Trip Planning</h4>
+    <p>End-to-end itinerary management — from flights to last-mile transfers, all handled.</p>
+  </div>
+</div>
+
+<!-- ══ DESTINATIONS ══ -->
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="destinations-header">
+      <div>
+        <span class="section-label">Explore</span>
+        <h2>Top <em>Destinations</em></h2>
+      </div>
+      <a href="#tours" class="btn btn-ghost">All Tours </a>
+    </div>
+
+    <div class="dest-grid">
+      <div class="dest-card reveal">
+        <div class="dest-placeholder" style="background:linear-gradient(135deg,#1a2a45,#0c1525);">🏔️</div>
+        <div class="dest-info">
+          <div class="dest-name">Hunza Valley</div>
+          <div class="dest-tag">Mountain Escape</div>
+          <div class="dest-trips">18 tours available</div>
+        </div>
+      </div>
+      <div class="dest-card reveal reveal-delay-1">
+        <div class="dest-placeholder" style="background:linear-gradient(135deg,#1e2a1a,#0f1e10);">🌿</div>
+        <div class="dest-info">
+          <div class="dest-name">Swat Valley</div>
+          <div class="dest-tag">Nature & Culture</div>
+          <div class="dest-trips">12 tours available</div>
+        </div>
+      </div>
+      <div class="dest-card reveal reveal-delay-2">
+        <div class="dest-placeholder" style="background:linear-gradient(135deg,#2a1a10,#1e100a);">🏛️</div>
+        <div class="dest-info">
+          <div class="dest-name">Lahore</div>
+          <div class="dest-tag">Heritage City</div>
+          <div class="dest-trips">9 tours available</div>
+        </div>
+      </div>
+      <div class="dest-card reveal reveal-delay-1">
+        <div class="dest-placeholder" style="background:linear-gradient(135deg,#0f1a2a,#080e1a);">❄️</div>
+        <div class="dest-info">
+          <div class="dest-name">Skardu</div>
+          <div class="dest-tag">Adventure Hub</div>
+          <div class="dest-trips">15 tours available</div>
+        </div>
+      </div>
+      <div class="dest-card reveal reveal-delay-2">
+        <div class="dest-placeholder" style="background:linear-gradient(135deg,#1a2510,#101a08);">🌺</div>
+        <div class="dest-info">
+          <div class="dest-name">Naran Kaghan</div>
+          <div class="dest-tag">Scenic Valleys</div>
+          <div class="dest-trips">11 tours available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-layout">
+      <div class="services-sidebar reveal">
+        <span class="section-label">What We Offer</span>
+        <h2>Complete Travel <em>Solutions</em></h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:2rem;">From your first enquiry to your safe return home, Usman Tour & Travels manages every step of your journey with unmatched care and expertise.</p>
+        <a href="#contact" class="btn btn-gold">Get a Quote</a>
+      </div>
+      <div class="services-grid">
+        <div class="service-item reveal">
+          <div class="service-num">01</div>
+          <h4>Vehicle Rental</h4>
+          <p>Self-drive or chauffeur options. SUVs, sedans, vans and luxury coaches. Clean, GPS-enabled fleet with 24/7 roadside assistance.</p>
+        </div>
+        <div class="service-item reveal reveal-delay-1">
+          <div class="service-num">02</div>
+          <h4>Hotel Booking</h4>
+          <p>Exclusive rates at partner hotels. We negotiate the best deals and handle all reservations so you don't have to.</p>
+        </div>
+        <div class="service-item reveal reveal-delay-1">
+          <div class="service-num">03</div>
+          <h4>Tour Guiding</h4>
+          <p>Certified, multilingual guides for cultural, historical, and adventure tours. Personalised groups of any size.</p>
+        </div>
+        <div class="service-item reveal reveal-delay-2">
+          <div class="service-num">04</div>
+          <h4>Custom Packages</h4>
+          <p>Honeymoon getaways, corporate retreats, family holidays — fully bespoke itineraries built around your goals.</p>
+        </div>
+        <div class="service-item reveal reveal-delay-2">
+          <div class="service-num">05</div>
+          <h4>Airport Transfers</h4>
+          <p>Punctual, comfortable pick-up and drop-off at all major airports. Meet & greet, luggage assistance included.</p>
+        </div>
+        <div class="service-item reveal reveal-delay-3">
+          <div class="service-num">06</div>
+          <h4>Admin & Visas</h4>
+          <p>We assist with permits, NOC letters, and documentation needed for restricted areas in Pakistan's northern regions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VEHICLES ══ -->
+<section class="section" id="vehicles">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <span class="section-label">Our Fleet</span>
+        <h2>Vehicles for <em>Every Journey</em></h2>
+      </div>
+    </div>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All Vehicles</button>
+      <button class="filter-tab" data-filter="sedan">Sedans</button>
+      <button class="filter-tab" data-filter="suv">SUVs</button>
+      <button class="filter-tab" data-filter="van">Vans & Coaches</button>
+      <button class="filter-tab" data-filter="luxury">Luxury</button>
+    </div>
+
+    <div class="vehicles-grid" id="vehiclesGrid">
+
+      <div class="vehicle-card reveal" data-category="sedan">
+        <div class="vehicle-img">🚗<div class="vehicle-badge">Available</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Sedan</div>
+          <div class="vehicle-name">Toyota Corolla 2024</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">5</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Auto</span><span class="spec-label">Gear</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price">
+              <span class="price-num">PKR 6,500</span><br>
+              <span class="price-per">per day</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Toyota Corolla 2024')" style="font-size:0.7rem;padding:0.55rem 1rem;">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-1" data-category="suv">
+        <div class="vehicle-img">🚙<div class="vehicle-badge">Popular</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">SUV</div>
+          <div class="vehicle-name">Toyota Fortuner</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">7</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">4WD</span><span class="spec-label">Drive</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price">
+              <span class="price-num">PKR 14,000</span><br>
+              <span class="price-per">per day</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Toyota Fortuner')" style="font-size:0.7rem;padding:0.55rem 1rem;">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-2" data-category="luxury">
+        <div class="vehicle-img" style="background:linear-gradient(135deg,var(--navy3),var(--navy4));">🚘
+          <div class="vehicle-badge" style="background:var(--gold2);color:var(--navy);">Luxury</div>
+        </div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Luxury Sedan</div>
+          <div class="vehicle-name">Honda Accord</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">5</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Auto</span><span class="spec-label">Gear</span></div>
+            <div class="spec"><span class="spec-val">Full</span><span class="spec-label">Options</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price">
+              <span class="price-num">PKR 18,000</span><br>
+              <span class="price-per">per day</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Honda Accord')" style="font-size:0.7rem;padding:0.55rem 1rem;">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal" data-category="van">
+        <div class="vehicle-img">🚐<div class="vehicle-badge">Available</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Minivan</div>
+          <div class="vehicle-name">Toyota Hiace</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">14</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Manual</span><span class="spec-label">Gear</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price">
+              <span class="price-num">PKR 22,000</span><br>
+              <span class="price-per">per day</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Toyota Hiace')" style="font-size:0.7rem;padding:0.55rem 1rem;">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-1" data-category="suv">
+        <div class="vehicle-img">🛻<div class="vehicle-badge">Best for North</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Off-Road SUV</div>
+          <div class="vehicle-name">Land Cruiser 200</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">8</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">4WD</span><span class="spec-label">Drive</span></div>
+            <div class="spec"><span class="spec-val">Full</span><span class="spec-label">Options</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price">
+              <span class="price-num">PKR 28,000</span><br>
+              <span class="price-per">per day</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Land Cruiser 200')" style="font-size:0.7rem;padding:0.55rem 1rem;">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vehicle-card reveal reveal-delay-2" data-category="van">
+        <div class="vehicle-img">🚌<div class="vehicle-badge">Groups</div></div>
+        <div class="vehicle-body">
+          <div class="vehicle-type">Coach / Bus</div>
+          <div class="vehicle-name">Coaster Bus (30 Seats)</div>
+          <div class="vehicle-specs">
+            <div class="spec"><span class="spec-val">30</span><span class="spec-label">Seats</span></div>
+            <div class="spec"><span class="spec-val">Diesel</span><span class="spec-label">Fuel</span></div>
+            <div class="spec"><span class="spec-val">A/C</span><span class="spec-label">Climate</span></div>
+          </div>
+          <div class="vehicle-footer">
+            <div class="vehicle-price">
+              <span class="price-num">PKR 38,000</span><br>
+              <span class="price-per">per day</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Coaster Bus')" style="font-size:0.7rem;padding:0.55rem 1rem;">Book</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ TOURS ══ -->
+<section class="section" id="tours">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem;" class="reveal">
+      <span class="section-label">Curated Experiences</span>
+      <h2>Tour <em>Packages</em></h2>
+      <div class="divider" style="margin:1.5rem auto;"></div>
+      <p style="max-width:480px;margin:0 auto;">Immersive journeys designed by travel experts — adventure, culture, and luxury seamlessly woven together.</p>
+    </div>
+
+    <div class="tours-grid">
+
+      <div class="tour-card reveal">
+        <div class="tour-img" style="background:linear-gradient(135deg,#0f1e1a,#081510);">🏔️
+          <div class="tour-duration">7 Days / 6 Nights</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta">
+            <div class="tour-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span class="tour-reviews">4.9 (128 reviews)</span>
+          </div>
+          <div class="tour-name">Hunza & Skardu Explorer</div>
+          <div class="tour-desc">Traverse the ancient Karakoram Highway, visit Attabad Lake, and witness K2's majesty from Concordia.</div>
+          <div class="tour-includes">
+            <span class="include-pill">Transport</span>
+            <span class="include-pill">Hotels</span>
+            <span class="include-pill">Guide</span>
+            <span class="include-pill">Meals</span>
+          </div>
+          <div class="tour-footer">
+            <div>
+              <div class="tour-price-label">From</div>
+              <span class="tour-price-num">PKR 85,000</span>
+              <span class="tour-price-per"> / person</span>
+            </div>
+            <button class="btn btn-gold" onclick="openModal('Hunza & Skardu Explorer')" style="font-size:0.7rem;padding:0.6rem 1.2rem;">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal reveal-delay-1">
+        <div class="tour-img" style="background:linear-gradient(135deg,#1e1a0f,#150e05);">🌿
+          <div class="tour-duration">5 Days / 4 Nights</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta">
+            <div class="tour-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span class="tour-reviews">4.8 (94 reviews)</span>
+          </div>
+          <div class="tour-name">Swat Valley Escape</div>
+          <div class="tour-desc">Discover lush green valleys, ancient Buddhist ruins, and crystal-clear rivers in Pakistan's Switzerland.</div>
+          <div class="tour-includes">
+            <span class="include-pill">Transport</span>
+            <span class="include-pill">Hotels</span>
+            <span class="include-pill">Guide</span>
+            <span class="include-pill">Breakfast</span>
+          </div>
+          <div class="tour-footer">
+            <div>
+              <div class="tour-price-label">From</div>
+              <span class="tour-price-num">PKR 42,000</span>
+              <span class="tour-price-per"> / person</span>
+            </div>
+            <button class="btn btn-gold" onclick="openModal('Swat Valley Escape')" style="font-size:0.7rem;padding:0.6rem 1.2rem;">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal reveal-delay-2">
+        <div class="tour-img" style="background:linear-gradient(135deg,#1a1020,#0f0815);">🏛️
+          <div class="tour-duration">3 Days / 2 Nights</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta">
+            <div class="tour-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="color:var(--muted2);">★</span>
+            </div>
+            <span class="tour-reviews">4.6 (67 reviews)</span>
+          </div>
+          <div class="tour-name">Lahore Heritage Trail</div>
+          <div class="tour-desc">Walk through Mughal history — Badshahi Mosque, Lahore Fort, Shalimar Gardens, and the vibrant Food Street.</div>
+          <div class="tour-includes">
+            <span class="include-pill">Transport</span>
+            <span class="include-pill">Hotels</span>
+            <span class="include-pill">Guide</span>
+          </div>
+          <div class="tour-footer">
+            <div>
+              <div class="tour-price-label">From</div>
+              <span class="tour-price-num">PKR 28,000</span>
+              <span class="tour-price-per"> / person</span>
+            </div>
+            <button class="btn btn-gold" onclick="openModal('Lahore Heritage Trail')" style="font-size:0.7rem;padding:0.6rem 1.2rem;">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal">
+        <div class="tour-img" style="background:linear-gradient(135deg,#101a20,#081015);">❄️
+          <div class="tour-duration">4 Days / 3 Nights</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta">
+            <div class="tour-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span class="tour-reviews">4.9 (52 reviews)</span>
+          </div>
+          <div class="tour-name">Naran Kaghan & Lake Saiful Muluk</div>
+          <div class="tour-desc">Boat ride on the mythical Lake Saiful Muluk, meadow treks, and the roaring Kunhar River.</div>
+          <div class="tour-includes">
+            <span class="include-pill">Transport</span>
+            <span class="include-pill">Lodges</span>
+            <span class="include-pill">Guide</span>
+            <span class="include-pill">Meals</span>
+          </div>
+          <div class="tour-footer">
+            <div>
+              <div class="tour-price-label">From</div>
+              <span class="tour-price-num">PKR 35,000</span>
+              <span class="tour-price-per"> / person</span>
+            </div>
+            <button class="btn btn-gold" onclick="openModal('Naran Kaghan Tour')" style="font-size:0.7rem;padding:0.6rem 1.2rem;">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal reveal-delay-1">
+        <div class="tour-img" style="background:linear-gradient(135deg,#1a150a,#100d05);">💍
+          <div class="tour-duration">10 Days / 9 Nights</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta">
+            <div class="tour-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span class="tour-reviews">5.0 (38 reviews)</span>
+          </div>
+          <div class="tour-name">Luxury Honeymoon Package</div>
+          <div class="tour-desc">Private chauffeur, 5-star resorts, candlelit dinners with mountain views. The perfect romantic escape.</div>
+          <div class="tour-includes">
+            <span class="include-pill">Private Car</span>
+            <span class="include-pill">5-Star Hotels</span>
+            <span class="include-pill">All Meals</span>
+            <span class="include-pill">Activities</span>
+          </div>
+          <div class="tour-footer">
+            <div>
+              <div class="tour-price-label">From</div>
+              <span class="tour-price-num">PKR 180,000</span>
+              <span class="tour-price-per"> / couple</span>
+            </div>
+            <button class="btn btn-gold" onclick="openModal('Luxury Honeymoon Package')" style="font-size:0.7rem;padding:0.6rem 1.2rem;">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal reveal-delay-2">
+        <div class="tour-img" style="background:linear-gradient(135deg,#101a10,#080e08);">🎒
+          <div class="tour-duration">Custom Duration</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta">
+            <div class="tour-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span class="tour-reviews">Custom Package</span>
+          </div>
+          <div class="tour-name">Build Your Own Tour</div>
+          <div class="tour-desc">Tell us your dream trip and we'll craft a bespoke itinerary to match your budget, interests, and timeline.</div>
+          <div class="tour-includes">
+            <span class="include-pill">Fully Custom</span>
+            <span class="include-pill">Any Duration</span>
+            <span class="include-pill">Any Budget</span>
+          </div>
+          <div class="tour-footer">
+            <div>
+              <div class="tour-price-label">Starts from</div>
+              <span class="tour-price-num">PKR 20,000</span>
+              <span class="tour-price-per"> / person</span>
+            </div>
+            <button class="btn btn-gold" onclick="openModal('Custom Tour')" style="font-size:0.7rem;padding:0.6rem 1.2rem;">Enquire</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOTELS ══ -->
+<section class="section" id="hotels">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem;" class="reveal">
+      <span class="section-label">Stay in Style</span>
+      <h2>Partner <em>Hotels</em></h2>
+      <div class="divider" style="margin:1.5rem auto;"></div>
+      <p style="max-width:500px;margin:0 auto;">Handpicked accommodations — from cozy mountain lodges to city-center luxury hotels — all pre-inspected by our team.</p>
+    </div>
+
+    <div class="hotels-grid">
+
+      <div class="hotel-card reveal">
+        <div class="hotel-img">🏨</div>
+        <div class="hotel-body">
+          <div class="hotel-stars">
+            <span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span>
+          </div>
+          <div class="hotel-name">Pearl Continental Lahore</div>
+          <div class="hotel-location">📍 Shahrah-e-Quaid-e-Azam, Lahore</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Pool</span><span class="amenity">Spa</span><span class="amenity">Restaurant</span><span class="amenity">Gym</span><span class="amenity">Free WiFi</span>
+          </div>
+          <div class="hotel-footer">
+            <div>
+              <span class="hotel-price">PKR 28,000</span>
+              <span class="hotel-price-per"> / night</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Pearl Continental Lahore')" style="font-size:0.7rem;padding:0.5rem 1rem;">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal reveal-delay-1">
+        <div class="hotel-img">🏔️</div>
+        <div class="hotel-body">
+          <div class="hotel-stars">
+            <span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star" style="color:var(--muted2);">★</span>
+          </div>
+          <div class="hotel-name">Serena Hotel Hunza</div>
+          <div class="hotel-location">📍 Karimabad, Hunza Valley</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Mountain View</span><span class="amenity">Restaurant</span><span class="amenity">Garden</span><span class="amenity">WiFi</span>
+          </div>
+          <div class="hotel-footer">
+            <div>
+              <span class="hotel-price">PKR 22,000</span>
+              <span class="hotel-price-per"> / night</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Serena Hotel Hunza')" style="font-size:0.7rem;padding:0.5rem 1rem;">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal">
+        <div class="hotel-img">🌊</div>
+        <div class="hotel-body">
+          <div class="hotel-stars">
+            <span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span>
+          </div>
+          <div class="hotel-name">Movenpick Hotel Karachi</div>
+          <div class="hotel-location">📍 Club Road, Karachi</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Rooftop Pool</span><span class="amenity">Spa</span><span class="amenity">Multiple Restaurants</span><span class="amenity">Valet</span>
+          </div>
+          <div class="hotel-footer">
+            <div>
+              <span class="hotel-price">PKR 32,000</span>
+              <span class="hotel-price-per"> / night</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Movenpick Hotel Karachi')" style="font-size:0.7rem;padding:0.5rem 1rem;">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal reveal-delay-1">
+        <div class="hotel-img">🏞️</div>
+        <div class="hotel-body">
+          <div class="hotel-stars">
+            <span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star" style="color:var(--muted2);">★</span>
+          </div>
+          <div class="hotel-name">Shangrila Resort Skardu</div>
+          <div class="hotel-location">📍 Lower Kachura Lake, Skardu</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Lake View</span><span class="amenity">Boating</span><span class="amenity">Restaurant</span><span class="amenity">Hiking</span>
+          </div>
+          <div class="hotel-footer">
+            <div>
+              <span class="hotel-price">PKR 18,500</span>
+              <span class="hotel-price-per"> / night</span>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('Shangrila Resort Skardu')" style="font-size:0.7rem;padding:0.5rem 1rem;">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section" id="process">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="section-label">Simple Process</span>
+      <h2>Book in <em>4 Easy Steps</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>Choose Your Trip</h4>
+        <p>Browse our tours, vehicles, or hotels — or call us to discuss a custom itinerary.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h4>Get a Quote</h4>
+        <p>Receive a detailed, no-obligation quotation within 2 hours of your enquiry.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h4>Confirm & Pay</h4>
+        <p>Confirm your booking with a 30% deposit. Secure, multiple payment methods available.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <h4>Travel & Enjoy</h4>
+        <p>Our team handles everything. You just show up and enjoy the journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:1rem;" class="reveal">
+      <span class="section-label">Client Stories</span>
+      <h2>What Travellers <em>Say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">The Hunza trip was absolutely flawless. Our guide Imran was knowledgeable and warm, the vehicle was spotless, and the hotels exceeded every expectation.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Ahmed Karim</div>
+            <div class="author-trip">Hunza Valley Tour</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">We hired a Land Cruiser for our corporate retreat in Murree. The car was pristine, driver was professional, and the experience was genuinely memorable.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sara Rashid</div>
+            <div class="author-trip">Corporate Vehicle Hire</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">Our honeymoon package was beyond what we imagined. Everything — from the candle-lit dinner at the resort to the sunset jeep ride — was perfect.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MF</div>
+          <div>
+            <div class="author-name">Maria & Fahad</div>
+            <div class="author-trip">Luxury Honeymoon Package</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-visual reveal">
+        <div class="about-img-main">🌍</div>
+        <div class="about-img-accent">🤝</div>
+        <div class="about-badge">
+          <span class="about-badge-num">12+</span>
+          <span class="about-badge-label">Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-content reveal reveal-delay-1">
+        <span class="section-label">Who We Are</span>
+        <h2>Crafting Journeys Since <em>2010</em></h2>
+        <div class="divider"></div>
+        <p>Usman Tour & Travels was founded with one simple belief: every traveller deserves a seamless, enriching experience. Based in Pakistan, we specialise in domestic and regional travel — from the ancient streets of Lahore to the snow-capped peaks of Karakoram.</p>
+        <p>Over the past decade, we have served over 8,000 travellers, built a fleet of 120+ vehicles, and partnered with the finest hotels across Pakistan. Our dedicated team of 40+ professionals brings passion, local knowledge, and meticulous planning to every booking.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon">🛡️</div>
+            <div class="value-title">Safety First</div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">⭐</div>
+            <div class="value-title">Quality Service</div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">💡</div>
+            <div class="value-title">Local Expertise</div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">💚</div>
+            <div class="value-title">Responsible Travel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Ready to <em>Explore Pakistan?</em></h2>
+    <p>Speak to a travel specialist today — no obligation, just great advice and honest pricing.</p>
+    <div class="cta-actions">
+      <button class="btn btn-gold" onclick="openModal()">Book a Trip</button>
+      <a href="tel:+923001234567" class="btn btn-outline">📞 Call Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="reveal">
+        <span class="section-label">Get in Touch</span>
+        <h2>Let's Plan Your <em>Journey</em></h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:2.5rem;">Our travel specialists are available 7 days a week. Reach out for a free consultation and custom quote within 2 hours.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Office</div>
+              <div class="contact-item-val">12-A Commercial Area, DHA Phase 4, Lahore</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Phone / WhatsApp</div>
+              <div class="contact-item-val">+92 300 123 4567</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">info@usmantours.pk</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">Hours</div>
+              <div class="contact-item-val">Mon – Sat: 9am – 8pm &nbsp;|&nbsp; Sun: 10am – 5pm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form reveal reveal-delay-1">
+        <h3>Request a <em>Booking</em></h3>
+        <p>Fill in the form and we'll contact you within 2 hours.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name" id="fName">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp</label>
+            <input type="tel" class="form-input" placeholder="+92..." id="fPhone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="you@email.com" id="fEmail">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service Type</label>
+            <select class="form-select" id="fService">
+              <option value="">Select a service</option>
+              <option>Vehicle Rental</option>
+              <option>Hotel Booking</option>
+              <option>Tour Package</option>
+              <option>Custom Package</option>
+              <option>Airport Transfer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Travel Date</label>
+            <input type="date" class="form-input" id="fDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of Travellers</label>
+            <input type="number" class="form-input" placeholder="e.g. 4" min="1" id="fTravellers">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Destination / Message</label>
+            <textarea class="form-textarea" placeholder="Tell us about your trip..." id="fMessage"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-gold form-submit" onclick="submitForm()">Send Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">Usman <span>Tour</span> & Travels</span>
+        <p>Pakistan's trusted travel partner since 2010. Delivering extraordinary journeys with care, expertise, and integrity.</p>
+        <div class="footer-social">
+          <div class="social-btn">f</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">tw</div>
+          <div class="social-btn">ig</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul class="footer-links">
+          <li><a href="#vehicles">Vehicle Rental</a></li>
+          <li><a href="#hotels">Hotel Booking</a></li>
+          <li><a href="#tours">Tour Packages</a></li>
+          <li><a href="#contact">Custom Trips</a></li>
+          <li><a href="#contact">Airport Transfers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Destinations</h5>
+        <ul class="footer-links">
+          <li><a href="#tours">Hunza Valley</a></li>
+          <li><a href="#tours">Skardu</a></li>
+          <li><a href="#tours">Swat Valley</a></li>
+          <li><a href="#tours">Naran Kaghan</a></li>
+          <li><a href="#tours">Lahore</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Usman Tour & Travels. All rights reserved.</p>
+      <p>Designed with ♥ for Pakistani explorers</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ BOOKING MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div id="modalForm">
+      <div class="modal-header">
+        <h3>Quick <em>Booking</em></h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <p style="margin-bottom:1.5rem;font-size:0.85rem;">Fill in your details and we'll confirm your booking within 2 hours.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="mName" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input type="tel" class="form-input" id="mPhone" placeholder="+92...">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Selected Service</label>
+          <input type="text" class="form-input" id="mService" placeholder="e.g. Toyota Fortuner, Hunza Tour...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Travel Date</label>
+          <input type="date" class="form-input" id="mDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Travellers</label>
+          <input type="number" class="form-input" id="mTravellers" placeholder="e.g. 2" min="1">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Any Special Requests?</label>
+          <textarea class="form-textarea" id="mNotes" style="min-height:80px;" placeholder="Optional..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-gold form-submit" onclick="submitModal()">Confirm Booking →</button>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="check">✅</div>
+      <h4>Booking <em>Received!</em></h4>
+      <p>Thank you! Our team will contact you within 2 hours to confirm your booking and share payment details.</p>
+      <button class="btn btn-gold" style="margin-top:1.5rem;" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAV SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MOBILE MENU ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+document.querySelectorAll('.mobile-link').forEach(a => {
+  a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// ── REVEAL ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── VEHICLE FILTER ──
+document.getElementById('filterTabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.filter-tab');
+  if (!tab) return;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const filter = tab.dataset.filter;
+  document.querySelectorAll('.vehicle-card').forEach(card => {
+    const show = filter === 'all' || card.dataset.category === filter;
+    card.style.display = show ? '' : 'none';
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    if (show) {
+      requestAnimationFrame(() => {
+        card.style.transition = 'opacity 0.4s, transform 0.4s';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+    }
+  });
+});
+
+// ── MODAL ──
+function openModal(service) {
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.add('open');
+  document.getElementById('modalForm').style.display = '';
+  document.getElementById('modalSuccess').style.display = 'none';
+  if (service) document.getElementById('mService').value = service;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+
+function submitModal() {
+  const name = document.getElementById('mName').value.trim();
+  const phone = document.getElementById('mPhone').value.trim();
+  if (!name || !phone) {
+    alert('Please enter your name and phone number.');
+    return;
+  }
+  document.getElementById('modalForm').style.display = 'none';
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+
+function submitForm() {
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  if (!name || !phone) {
+    alert('Please enter your name and phone number.');
+    return;
+  }
+  openModal();
+  document.getElementById('mName').value = name;
+  document.getElementById('mPhone').value = phone;
+  const svc = document.getElementById('fService').value;
+  if (svc) document.getElementById('mService').value = svc;
+}
+
+// ── SMOOTH ACTIVE NAV ──
+const sections = document.querySelectorAll('section[id], div[id="destinations"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 150) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+  });
+});
+</script>
+</body>
+</html>
