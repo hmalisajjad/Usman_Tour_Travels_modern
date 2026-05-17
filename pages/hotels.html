@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotels — Usman Tour & Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/utilities.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo">Usman <span>Tour</span> & Travels</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="vehicles.html">Vehicles</a></li>
+      <li><a href="tours.html">Tours</a></li>
+      <li><a href="hotels.html" class="active">Hotels</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-gold nav-cta btn-sm">Book Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="../index.html">Home</a><a href="vehicles.html">Vehicles</a><a href="tours.html">Tours</a>
+  <a href="hotels.html">Hotels</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <span>Hotels</span></div>
+    <span class="section-label">Stay in Style</span>
+    <h1>Partner <em>Hotels</em></h1>
+    <p>Handpicked accommodations across Pakistan — all pre-inspected and partner-negotiated for the best rates.</p>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+
+    <div class="filter-tabs mb-3" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All Hotels</button>
+      <button class="filter-tab" data-filter="5star">5 Star</button>
+      <button class="filter-tab" data-filter="4star">4 Star</button>
+      <button class="filter-tab" data-filter="mountain">Mountain</button>
+      <button class="filter-tab" data-filter="city">City</button>
+    </div>
+
+    <div class="grid-2" id="vehiclesGrid">
+
+      <div class="hotel-card reveal" data-category="5star city">
+        <div class="hotel-thumb">🏨</div>
+        <div class="hotel-body">
+          <div class="hotel-stars"><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span></div>
+          <div class="hotel-name">Pearl Continental Lahore</div>
+          <div class="hotel-location">📍 Shahrah-e-Quaid-e-Azam, Lahore</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Pool</span><span class="amenity">Spa</span><span class="amenity">Restaurant</span><span class="amenity">Gym</span><span class="amenity">Free WiFi</span>
+          </div>
+          <div class="hotel-footer">
+            <div><span class="hotel-price">PKR 28,000</span><span class="hotel-price-per"> / night</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Pearl Continental Lahore')">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal reveal-delay-1" data-category="4star mountain">
+        <div class="hotel-thumb">🏔️</div>
+        <div class="hotel-body">
+          <div class="hotel-stars"><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star" style="color:var(--muted2)">★</span></div>
+          <div class="hotel-name">Serena Hotel Hunza</div>
+          <div class="hotel-location">📍 Karimabad, Hunza Valley</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Mountain View</span><span class="amenity">Restaurant</span><span class="amenity">Garden</span><span class="amenity">WiFi</span>
+          </div>
+          <div class="hotel-footer">
+            <div><span class="hotel-price">PKR 22,000</span><span class="hotel-price-per"> / night</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Serena Hotel Hunza')">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal" data-category="5star city">
+        <div class="hotel-thumb">🌊</div>
+        <div class="hotel-body">
+          <div class="hotel-stars"><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span></div>
+          <div class="hotel-name">Movenpick Hotel Karachi</div>
+          <div class="hotel-location">📍 Club Road, Karachi</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Rooftop Pool</span><span class="amenity">Spa</span><span class="amenity">Restaurants</span><span class="amenity">Valet</span>
+          </div>
+          <div class="hotel-footer">
+            <div><span class="hotel-price">PKR 32,000</span><span class="hotel-price-per"> / night</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Movenpick Hotel Karachi')">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal reveal-delay-1" data-category="4star mountain">
+        <div class="hotel-thumb">🏞️</div>
+        <div class="hotel-body">
+          <div class="hotel-stars"><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star" style="color:var(--muted2)">★</span></div>
+          <div class="hotel-name">Shangrila Resort Skardu</div>
+          <div class="hotel-location">📍 Lower Kachura Lake, Skardu</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Lake View</span><span class="amenity">Boating</span><span class="amenity">Restaurant</span><span class="amenity">Hiking</span>
+          </div>
+          <div class="hotel-footer">
+            <div><span class="hotel-price">PKR 18,500</span><span class="hotel-price-per"> / night</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Shangrila Resort Skardu')">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal" data-category="4star city">
+        <div class="hotel-thumb">🏢</div>
+        <div class="hotel-body">
+          <div class="hotel-stars"><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star" style="color:var(--muted2)">★</span></div>
+          <div class="hotel-name">Islamabad Marriott</div>
+          <div class="hotel-location">📍 Aga Khan Road, Islamabad</div>
+          <div class="hotel-amenities">
+            <span class="amenity">Pool</span><span class="amenity">Business Center</span><span class="amenity">Restaurant</span><span class="amenity">Gym</span>
+          </div>
+          <div class="hotel-footer">
+            <div><span class="hotel-price">PKR 24,000</span><span class="hotel-price-per"> / night</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('Islamabad Marriott')">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card reveal reveal-delay-1" data-category="mountain">
+        <div class="hotel-thumb">🌲</div>
+        <div class="hotel-body">
+          <div class="hotel-stars"><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star">★</span><span class="hotel-star" style="color:var(--muted2)">★</span></div>
+          <div class="hotel-name">PTDC Motel Naran</div>
+          <div class="hotel-location">📍 Naran, Kaghan Valley</div>
+          <div class="hotel-amenities">
+            <span class="amenity">River View</span><span class="amenity">Restaurant</span><span class="amenity">Parking</span><span class="amenity">Heating</span>
+          </div>
+          <div class="hotel-footer">
+            <div><span class="hotel-price">PKR 9,000</span><span class="hotel-price-per"> / night</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openModal('PTDC Motel Naran')">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div id="modalForm">
+      <div class="modal-header"><h3>Reserve <em>Hotel</em></h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <p class="mb-2">We'll confirm your reservation within 2 hours.</p>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="mName" placeholder="Your name"></div>
+        <div class="form-group"><label class="form-label">Phone / WhatsApp</label><input type="tel" class="form-input" id="mPhone" placeholder="+92..."></div>
+        <div class="form-group full"><label class="form-label">Hotel Selected</label><input type="text" class="form-input" id="mService"></div>
+        <div class="form-group"><label class="form-label">Check-in Date</label><input type="date" class="form-input" id="mDate"></div>
+        <div class="form-group"><label class="form-label">Check-out Date</label><input type="date" class="form-input" id="mReturn"></div>
+        <div class="form-group full"><label class="form-label">Guests & Rooms</label><input type="text" class="form-input" id="mNotes" placeholder="e.g. 2 adults, 1 double room"></div>
+      </div>
+      <button class="btn btn-gold btn-full mt-2" onclick="submitModal()">Confirm Reservation →</button>
+    </div>
+    <div class="modal-success" id="modalSuccess" style="display:none;">
+      <div class="check">✅</div>
+      <h4>Reservation <em>Received!</em></h4>
+      <p>Our team will contact you within 2 hours to confirm your stay.</p>
+      <button class="btn btn-gold mt-3" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="nav-logo">Usman <span>Tour</span> & Travels</span><p>Pakistan's trusted travel partner since 2010.</p></div>
+      <div class="footer-col"><h5>Services</h5><ul class="footer-links"><li><a href="vehicles.html">Vehicle Rental</a></li><li><a href="hotels.html">Hotel Booking</a></li><li><a href="tours.html">Tour Packages</a></li></ul></div>
+      <div class="footer-col"><h5>Destinations</h5><ul class="footer-links"><li><a href="tours.html">Hunza</a></li><li><a href="tours.html">Skardu</a></li><li><a href="tours.html">Lahore</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul class="footer-links"><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Usman Tour & Travels.</p></div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
